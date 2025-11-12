@@ -339,14 +339,17 @@ const ModelInner: FC<ModelInnerProps> = ({
 
     // Floating animation
     time.current += dt;
-    const floatY = Math.sin(time.current * 0.5) * 0.02; // Vertical float
-    const floatRotX = Math.sin(time.current * 0.3) * 0.03; // Subtle X rotation
-    const floatRotY = Math.sin(time.current * 0.4) * 0.02; // Subtle Y rotation
+    const floatY = Math.sin(time.current * 0.5) * 0.015; // Reduced vertical float
+    const floatRotX = Math.sin(time.current * 0.3) * 0.02; // Reduced X rotation
+    const floatRotY = Math.sin(time.current * 0.4) * 0.015; // Reduced Y rotation
 
     const ndc = pivotW.current.clone().project(camera);
+    const originalZ = ndc.z; // Preserve original Z depth
     ndc.x += xOff + cPar.current.x;
     ndc.y += yOff + cPar.current.y + floatY;
-    outer.current.position.copy(ndc.unproject(camera));
+    ndc.z = originalZ; // Lock Z depth to prevent distance variations
+    const targetPos = ndc.unproject(camera);
+    outer.current.position.copy(targetPos);
 
     outer.current.rotation.x += cHov.current.x - phx + floatRotX * dt * 10;
     outer.current.rotation.y += cHov.current.y - phy + floatRotY * dt * 10;
@@ -415,7 +418,8 @@ const ModelViewer: FC<ViewerProps> = ({
   onModelLoaded
 }) => {
   useEffect(() => void useGLTF.preload(url), [url]);
-  const pivot = useRef(new THREE.Vector3()).current;
+  // Use useMemo to create a stable Vector3 instance that persists across renders
+  const pivot = useMemo(() => new THREE.Vector3(), []);
   const contactRef = useRef<THREE.Mesh>(null);
   const rendererRef = useRef<THREE.WebGLRenderer>(null);
   const sceneRef = useRef<THREE.Scene>(null);
