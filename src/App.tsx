@@ -3,9 +3,32 @@ import Beams from './components/Beams'
 import CardNav from './components/CardNav'
 import { FaShop } from 'react-icons/fa6'
 import { useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 
 function App() {
   const navigate = useNavigate()
+  const [beamWidth, setBeamWidth] = useState(1.5)
+
+  useEffect(() => {
+    const updateBeamWidth = () => {
+      const width = window.innerWidth
+      // Map screen width to beam width: 320px -> 1.5, 1920px -> 3
+      const minWidth = 320
+      const maxWidth = 1920
+      const minBeam = 1.5
+      const maxBeam = 3
+
+      const clampedWidth = Math.max(minWidth, Math.min(maxWidth, width))
+      const normalizedWidth = (clampedWidth - minWidth) / (maxWidth - minWidth)
+      const calculatedBeamWidth = minBeam + normalizedWidth * (maxBeam - minBeam)
+
+      setBeamWidth(calculatedBeamWidth)
+    }
+
+    updateBeamWidth()
+    window.addEventListener('resize', updateBeamWidth)
+    return () => window.removeEventListener('resize', updateBeamWidth)
+  }, [])
   const navItems = [
     {
       label: 'Products',
@@ -44,7 +67,7 @@ function App() {
       {/* Beams Background */}
       <div className="absolute inset-0 w-full h-full z-0">
         <Beams
-          beamWidth={3}
+          beamWidth={beamWidth}
           beamHeight={30}
           beamNumber={20}
           lightColor="#ffffff"
@@ -69,7 +92,7 @@ function App() {
       {/* Main Content */}
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 overflow-y-auto">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
             Awesome Kits for
             <br />
             your Awesome Bikes
