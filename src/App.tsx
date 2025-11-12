@@ -1,66 +1,67 @@
-import './App.css'
-import Beams from './components/Beams'
-import CardNav from './components/CardNav'
-import { FaShop } from 'react-icons/fa6'
-import { useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import "./App.css";
+import Beams from "./components/Beams";
+import CardNav from "./components/CardNav";
+import CircularText from "./components/CircularText";
+import { FaShop } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 function App() {
-  const navigate = useNavigate()
-  const [beamWidth, setBeamWidth] = useState(1.5)
+  const navigate = useNavigate();
+  const [beamWidth, setBeamWidth] = useState(1.5);
 
   useEffect(() => {
     const updateBeamWidth = () => {
-      const width = window.innerWidth
+      const width = window.innerWidth;
       // Map screen width to beam width: 320px -> 1.5, 1920px -> 3
-      const minWidth = 320
-      const maxWidth = 1920
-      const minBeam = 1.5
-      const maxBeam = 3
+      const minWidth = 320;
+      const maxWidth = 1920;
+      const minBeam = 1.5;
+      const maxBeam = 3;
 
-      const clampedWidth = Math.max(minWidth, Math.min(maxWidth, width))
-      const normalizedWidth = (clampedWidth - minWidth) / (maxWidth - minWidth)
-      const calculatedBeamWidth = minBeam + normalizedWidth * (maxBeam - minBeam)
+      const clampedWidth = Math.max(minWidth, Math.min(maxWidth, width));
+      const normalizedWidth = (clampedWidth - minWidth) / (maxWidth - minWidth);
+      const calculatedBeamWidth = minBeam + normalizedWidth * (maxBeam - minBeam);
 
-      setBeamWidth(calculatedBeamWidth)
-    }
+      setBeamWidth(calculatedBeamWidth);
+    };
 
-    updateBeamWidth()
-    window.addEventListener('resize', updateBeamWidth)
-    return () => window.removeEventListener('resize', updateBeamWidth)
-  }, [])
+    updateBeamWidth();
+    window.addEventListener("resize", updateBeamWidth);
+    return () => window.removeEventListener("resize", updateBeamWidth);
+  }, []);
   const navItems = [
     {
-      label: 'Products',
-      bgColor: '#6366f1',
-      textColor: '#ffffff',
+      label: "Products",
+      bgColor: "#6366f1",
+      textColor: "#ffffff",
       links: [
-        { label: 'Features', href: '#features', ariaLabel: 'View features' },
-        { label: 'Pricing', href: '#pricing', ariaLabel: 'View pricing' },
-        { label: 'Documentation', href: '#docs', ariaLabel: 'View documentation' }
-      ]
+        { label: "Features", href: "#features", ariaLabel: "View features" },
+        { label: "Pricing", href: "#pricing", ariaLabel: "View pricing" },
+        { label: "Documentation", href: "#docs", ariaLabel: "View documentation" },
+      ],
     },
     {
-      label: 'Resources',
-      bgColor: '#ec4899',
-      textColor: '#ffffff',
+      label: "Resources",
+      bgColor: "#ec4899",
+      textColor: "#ffffff",
       links: [
-        { label: 'Blog', href: '#blog', ariaLabel: 'Read our blog' },
-        { label: 'Guides', href: '#guides', ariaLabel: 'View guides' },
-        { label: 'Support', href: '#support', ariaLabel: 'Get support' }
-      ]
+        { label: "Blog", href: "#blog", ariaLabel: "Read our blog" },
+        { label: "Guides", href: "#guides", ariaLabel: "View guides" },
+        { label: "Support", href: "#support", ariaLabel: "Get support" },
+      ],
     },
     {
-      label: 'Company',
-      bgColor: '#10b981',
-      textColor: '#ffffff',
+      label: "Company",
+      bgColor: "#10b981",
+      textColor: "#ffffff",
       links: [
-        { label: 'About', href: '#about', ariaLabel: 'Learn about us' },
-        { label: 'Careers', href: '#careers', ariaLabel: 'View careers' },
-        { label: 'Contact', href: '#contact', ariaLabel: 'Contact us' }
-      ]
-    }
-  ]
+        { label: "About", href: "#about", ariaLabel: "Learn about us" },
+        { label: "Careers", href: "#careers", ariaLabel: "View careers" },
+        { label: "Contact", href: "#contact", ariaLabel: "Contact us" },
+      ],
+    },
+  ];
 
   return (
     <div className="fixed inset-0 w-screen h-screen overflow-hidden">
@@ -89,6 +90,15 @@ function App() {
         buttonTextColor="#ffffff"
       />
 
+      {/* Circular Text Badge */}
+      <div className="absolute top-4 left-4 z-10">
+        <CircularText
+          text="CHAINS & SPROCKETS • ROCK WHEELER • "
+          spinDuration={15}
+          onHover="speedUp"
+        />
+      </div>
+
       {/* Main Content */}
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 overflow-y-auto">
         <div className="max-w-4xl mx-auto text-center">
@@ -106,7 +116,7 @@ function App() {
               Open Shop
             </button>
             <button
-              onClick={() => navigate('/model')}
+              onClick={() => navigate("/model")}
               className="px-8 py-4 bg-white/20 backdrop-blur-md border border-white/10 text-white font-semibold rounded-full hover:bg-white/30 transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer"
             >
               Learn More
@@ -115,7 +125,7 @@ function App() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
