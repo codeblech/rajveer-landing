@@ -36,7 +36,7 @@ export interface ViewerProps {
 const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 const deg2rad = (d: number) => (d * Math.PI) / 180;
 const DECIDE = 8; // px before we decide horizontal vs vertical
-const ROTATE_SPEED = 0.005;
+const ROTATE_SPEED = 0.002;
 const INERTIA = 0.925;
 const PARALLAX_MAG = 0.05;
 const PARALLAX_EASE = 0.12;
@@ -327,6 +327,7 @@ const ModelInner: FC<ModelInnerProps> = ({
     return () => window.removeEventListener('pointermove', mm);
   }, [enableMouseParallax, enableHoverRotation]);
 
+  const time = useRef(0);
   useFrame((_, dt) => {
     let need = false;
     cPar.current.x += (tPar.current.x - cPar.current.x) * PARALLAX_EASE;
@@ -336,13 +337,19 @@ const ModelInner: FC<ModelInnerProps> = ({
     cHov.current.x += (tHov.current.x - cHov.current.x) * HOVER_EASE;
     cHov.current.y += (tHov.current.y - cHov.current.y) * HOVER_EASE;
 
+    // Floating animation
+    time.current += dt;
+    const floatY = Math.sin(time.current * 0.5) * 0.02; // Vertical float
+    const floatRotX = Math.sin(time.current * 0.3) * 0.03; // Subtle X rotation
+    const floatRotY = Math.sin(time.current * 0.4) * 0.02; // Subtle Y rotation
+
     const ndc = pivotW.current.clone().project(camera);
     ndc.x += xOff + cPar.current.x;
-    ndc.y += yOff + cPar.current.y;
+    ndc.y += yOff + cPar.current.y + floatY;
     outer.current.position.copy(ndc.unproject(camera));
 
-    outer.current.rotation.x += cHov.current.x - phx;
-    outer.current.rotation.y += cHov.current.y - phy;
+    outer.current.rotation.x += cHov.current.x - phx + floatRotX * dt * 10;
+    outer.current.rotation.y += cHov.current.y - phy + floatRotY * dt * 10;
 
     if (autoRotate) {
       outer.current.rotation.y += autoRotateSpeed * dt;
@@ -362,6 +369,9 @@ const ModelInner: FC<ModelInnerProps> = ({
       Math.abs(cHov.current.y - tHov.current.y) > 1e-4
     )
       need = true;
+
+    // Always invalidate for floating animation
+    need = true;
 
     if (need) invalidate();
   });

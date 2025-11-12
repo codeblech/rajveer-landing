@@ -2,8 +2,10 @@ import './App.css'
 import Beams from './components/Beams'
 import CardNav from './components/CardNav'
 import { FaShop } from 'react-icons/fa6'
+import { useNavigate } from 'react-router-dom'
 
 function App() {
+  const navigate = useNavigate()
   const navItems = [
     {
       label: 'Products',
@@ -80,7 +82,10 @@ function App() {
               <FaShop className="text-lg" />
               Open Shop
             </button>
-            <button className="px-8 py-4 bg-white/20 backdrop-blur-md border border-white/10 text-white font-semibold rounded-full hover:bg-white/30 transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer">
+            <button
+              onClick={() => navigate('/model')}
+              className="px-8 py-4 bg-white/20 backdrop-blur-md border border-white/10 text-white font-semibold rounded-full hover:bg-white/30 transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer"
+            >
               Learn More
             </button>
           </div>
