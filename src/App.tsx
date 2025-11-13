@@ -91,7 +91,7 @@ function App() {
       />
 
       {/* Circular Text Badge */}
-      <div className="absolute top-4 left-4 z-10">
+      <div className="absolute top-4 left-4 z-10 hidden xl:block">
         <CircularText
           text="CHAINS & SPROCKETS • ROCK WHEELER • "
           spinDuration={15}
